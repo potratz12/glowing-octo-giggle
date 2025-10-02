@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdventureArcade - Sua Plataforma de Jogos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1b2838;
+            --secondary: #2a475e;
+            --accent: #66c0f4;
+            --text: #c7d5e0;
+            --light: #ffffff;
+            --dark: #171a21;
+            --success: #5c7e10;
+            --warning: #f2a900;
+            --danger: #d32c2c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--light);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--dark);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--text);
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--secondary);
+            color: var(--light);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .search-bar {
+            display: flex;
+            background-color: var(--primary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            color: var(--text);
+            width: 200px;
+        }
+
+        .search-bar button {
+            background-color: var(--secondary);
+            border: none;
+            color: var(--text);
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(23, 26, 33, 0.8), rgba(23, 26, 33, 0.8)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background-color: var(--light);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Featured Games */
+        .section-title {
+            font-size: 28px;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+            color: var(--light);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background-color: var(--secondary);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-image {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-info {
+            padding: 15px;
+        }
+
+        .game-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+
+        .game-description {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: var(--text);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .game-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--light);
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text);
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .discount {
+            background-color: var(--success);
+            color: var(--light);
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--light);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .category {
+            background-color: var(--secondary);
+            padding: 10px 20px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category:hover, .category.active {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+
+        /* Special Offers */
+        .special-offers {
+            margin-bottom: 40px;
+        }
+
+        .offer-banner {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 5px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .offer-content {
+            flex: 1;
+        }
+
+        .offer-title {
+            font-size: 24px;
+            color: var(--light);
+            margin-bottom: 10px;
+        }
+
+        .offer-description {
+            margin-bottom: 15px;
+        }
+
+        .offer-image {
+            width: 200px;
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--dark);
+            padding: 30px;
+            border-radius: 5px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: var(--light);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 20px;
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 8px;
+        }
+
+        .footer-column a {
+            color: var(--text);
+        }
+
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--secondary);
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 3000;
+            transform: translateX(150%);
+            transition: transform 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .search-bar input {
+                width: 150px;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .offer-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .offer-image {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad fa-2x" style="color: var(--accent);"></i>
+                    <h1>Adventure<span>Arcade</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active nav-link" data-page="store">Loja</a></li>
+                        <li><a href="#" class="nav-link" data-page="library">Biblioteca</a></li>
+                        <li><a href="#" class="nav-link" data-page="community">Comunidade</a></li>
+                        <li><a href="#" class="nav-link" data-page="support">Suporte</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Buscar jogos..." id="search-input">
+                        <button id="search-button"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-profile" id="user-profile">
+                        <div class="user-avatar">JP</div>
+                        <span>JoãoPlayer</span>
+                        <div class="cart-count" id="cart-count">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Descubra Mundos Extraordinários</h2>
+                <p>Milhares de jogos esperam por você na AdventureArcade. Explore, conquiste e divirta-se!</p>
+                <button class="cta-button" id="explore-games">Explorar Jogos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Featured Games -->
+        <h2 class="section-title">Jogos em Destaque</h2>
+        <div class="games-grid" id="games-grid">
+            <!-- Games will be loaded dynamically -->
+        </div>
+
+        <!-- Categories -->
+        <h2 class="section-title">Categorias</h2>
+        <div class="categories" id="categories">
+            <!-- Categories will be loaded dynamically -->
+        </div>
+
+        <!-- Special Offers -->
+        <h2 class="section-title">Ofertas Especiais</h2>
+        <div class="special-offers">
+            <div class="offer-banner">
+                <div class="offer-content">
+                    <h3 class="offer-title">Promoção de Verão</h3>
+                    <p class="offer-description">Milhares de jogos com descontos de até 75%. Aproveite as melhores ofertas da temporada!</p>
+                    <button class="cta-button" id="view-offers">Ver Ofertas</button>
+                </div>
+                <div class="offer-image" style="background-image: url('https://images.unsplash.com/photo-1509198397868-475647b2a1e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1349&q=80');"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Seu Carrinho</h3>
+                <button class="close-modal" id="close-cart">&times;</button>
+            </div>
+            <div id="cart-items">
+                <!-- Cart items will be loaded dynamically -->
+            </div>
+            <div class="cart-total" id="cart-total">
+                Total: R$ 0,00
+            </div>
+            <button class="checkout-btn" id="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        Item adicionado ao carrinho!
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AdventureArcade</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                        <li><a href="#">Desenvolvedores</a></li>
+                        <li><a href="#">Parcerias</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Suporte</a></li>
+                        <li><a href="#">Fórum</a></li>
+                        <li><a href="#">Estatísticas</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Políticas</h3>
+                    <ul>
+                        <li><a href="#">Termos de Serviço</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Reembolsos</a></li>
+                        <li><a href="#">Diretrizes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Conecte-se</h3>
+                    <p>Siga-nos nas redes sociais para ficar por dentro das novidades.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 AdventureArcade. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Banco de dados simulado usando localStorage
+        class AdventureArcadeDB {
+            constructor() {
+                this.initDB();
+            }
+
+            initDB() {
+                // Inicializa o banco de dados se não existir
+                if (!localStorage.getItem('adventureArcadeDB')) {
+                    const initialDB = {
+                        users: [
+                            {
+                                id: 1,
+                                username: 'JoãoPlayer',
+                                email: 'joao@email.com',
+                                avatar: 'JP'
+                            }
+                        ],
+                        games: [
+                            {
+                                id: 1,
+                                title: 'Cyber Odyssey',
+                                description: 'Um RPG de ação em mundo aberto com gráficos impressionantes e uma história cativante.',
+                                price: 129.90,
+                                discount: 0,
+                                category: 'RPG',
+                                image: 'https://images.unsplash.com/photo-1551103782-8ab07afd45c1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+                            },
+                            {
+                                id: 2,
+                                title: 'Fantasy Realms',
+                                description: 'Explore um mundo de fantasia repleto de magia, criaturas lendárias e aventuras épicas.',
+                                price: 89.90,
+                                discount: 0,
+                                category: 'Aventura',
+                                image: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+                            },
+                            {
+                                id: 3,
+                                title: 'Space Frontier',
+                                description: 'Construa sua frota espacial, explore galáxias desconhecidas e estabeleça colônias.',
+                                price: 149.90,
+                                discount: 20,
+                                category: 'Estratégia',
+                                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&auto=format&fit=crop&w=1351&q=80'
+                            },
+                            {
+                                id: 4,
+                                title: 'Racing Extreme',
+                                description: 'Experimente a emoção de corridas em alta velocidade com gráficos realistas.',
+                                price: 79.90,
+                                discount: 0,
+                                category: 'Corrida',
+                                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+                            },
+                            {
+                                id: 5,
+                                title: 'Zombie Survival',
+                                description: 'Sobreviva a hordas de zumbis em um mundo pós-apocalíptico com recursos limitados.',
+                                price: 59.90,
+                                discount: 30,
+                                category: 'Ação',
+                                image: 'https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'
+                            },
+                            {
+                                id: 6,
+                                title: 'Football Legends',
+                                description: 'O jogo de futebol mais realista com todos os times e ligas do mundo.',
+                                price: 199.90,
+                                discount: 10,
+                                category: 'Esportes',
+                                image: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=1351&q=80'
+                            }
+                        ],
+                        categories: ['Ação', 'Aventura', 'RPG', 'Estratégia', 'Esportes', 'Corrida', 'Indie', 'Multijogador'],
+                        cart: [],
+                        orders: []
+                    };
+                    localStorage.setItem('adventureArcadeDB', JSON.stringify(initialDB));
+                }
+            }
+
+            getDB() {
+                return JSON.parse(localStorage.getItem('adventureArcadeDB'));
+            }
+
+            updateDB(data) {
+                localStorage.setItem('adventureArcadeDB', JSON.stringify(data));
+            }
+
+            getGames() {
+                return this.getDB().games;
+            }
+
+            getCategories() {
+                return this.getDB().categories;
+            }
+
+            getCart() {
+                return this.getDB().cart;
+            }
+
+            addToCart(gameId) {
+                const db = this.getDB();
+                const game = db.games.find(g => g.id === gameId);
+                
+                if (game) {
+                    const cartItem = db.cart.find(item => item.gameId === gameId);
+                    
+                    if (cartItem) {
+                        cartItem.quantity += 1;
+                    } else {
+                        db.cart.push({
+                            gameId: gameId,
+                            quantity: 1,
+                            addedAt: new Date().toISOString()
+                        });
+                    }
+                    
+                    this.updateDB(db);
+                    this.updateCartCount();
+                    return true;
+                }
+                return false;
+            }
+
+            removeFromCart(gameId) {
+                const db = this.getDB();
+                db.cart = db.cart.filter(item => item.gameId !== gameId);
+                this.updateDB(db);
+                this.updateCartCount();
+            }
+
+            updateCartCount() {
+                const cart = this.getCart();
+                const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+                document.getElementById('cart-count').textContent = totalItems;
+            }
+
+            clearCart() {
+                const db = this.getDB();
+                db.cart = [];
+                this.updateDB(db);
+                this.updateCartCount();
+            }
+
+            checkout() {
+                const db = this.getDB();
+                if (db.cart.length > 0) {
+                    const order = {
+                        id: Date.now(),
+                        items: [...db.cart],
+                        total: this.calculateCartTotal(),
+                        date: new Date().toISOString(),
+                        status: 'completed'
+                    };
+                    
+                    db.orders.push(order);
+                    db.cart = [];
+                    this.updateDB(db);
+                    this.updateCartCount();
+                    return order;
+                }
+                return null;
+            }
+
+            calculateCartTotal() {
+                const db = this.getDB();
+                const cart = db.cart;
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const game = db.games.find(g => g.id === item.gameId);
+                    if (game) {
+                        const discountedPrice = game.discount > 0 ? 
+                            game.price * (1 - game.discount / 100) : game.price;
+                        total += discountedPrice * item.quantity;
+                    }
+                });
+                
+                return total;
+            }
+
+            searchGames(query) {
+                const games = this.getGames();
+                return games.filter(game => 
+                    game.title.toLowerCase().includes(query.toLowerCase()) ||
+                    game.description.toLowerCase().includes(query.toLowerCase()) ||
+                    game.category.toLowerCase().includes(query.toLowerCase())
+                );
+            }
+
+            getGamesByCategory(category) {
+                const games = this.getGames();
+                return games.filter(game => game.category === category);
+            }
+        }
+
+        // Inicialização da aplicação
+        document.addEventListener('DOMContentLoaded', function() {
+            const db = new AdventureArcadeDB();
+            
+            // Elementos da DOM
+            const gamesGrid = document.getElementById('games-grid');
+            const categoriesContainer = document.getElementById('categories');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart');
+            const userProfile = document.getElementById('user-profile');
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const exploreGamesBtn = document.getElementById('explore-games');
+            const viewOffersBtn = document.getElementById('view-offers');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const notification = document.getElementById('notification');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Carregar jogos
+            function loadGames(games = null) {
+                const gamesToLoad = games || db.getGames();
+                gamesGrid.innerHTML = '';
+                
+                gamesToLoad.forEach(game => {
+                    const discountedPrice = game.discount > 0 ? 
+                        game.price * (1 - game.discount / 100) : game.price;
+                    
+                    const gameCard = document.createElement('div');
+                    gameCard.className = 'game-card';
+                    gameCard.innerHTML = `
+                        <div class="game-image" style="background-image: url('${game.image}')"></div>
+                        <div class="game-info">
+                            <h3 class="game-title">${game.title}</h3>
+                            <p class="game-description">${game.description}</p>
+                            <div class="game-price">
+                                <div>
+                                    ${game.discount > 0 ? 
+                                        `<span class="original-price">R$ ${game.price.toFixed(2)}</span>` : 
+                                        ''
+                                    }
+                                    <span class="price">R$ ${discountedPrice.toFixed(2)}</span>
+                                    ${game.discount > 0 ? 
+                                        `<span class="discount">-${game.discount}%</span>` : 
+                                        ''
+                                    }
+                                </div>
+                                <button class="add-to-cart" data-id="${game.id}">Adicionar</button>
+                            </div>
+                        </div>
+                    `;
+                    gamesGrid.appendChild(gameCard);
+                });
+
+                // Adicionar event listeners aos botões de adicionar ao carrinho
+                document.querySelectorAll('.add-to-cart').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const gameId = parseInt(this.getAttribute('data-id'));
+                        if (db.addToCart(gameId)) {
+                            showNotification('Item adicionado ao carrinho!');
+                        }
+                    });
+                });
+            }
+
+            // Carregar categorias
+            function loadCategories() {
+                const categories = db.getCategories();
+                categoriesContainer.innerHTML = '';
+                
+                categories.forEach(category => {
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'category';
+                    categoryElement.textContent = category;
+                    categoryElement.addEventListener('click', function() {
+                        // Remover classe active de todas as categorias
+                        document.querySelectorAll('.category').forEach(cat => {
+                            cat.classList.remove('active');
+                        });
+                        // Adicionar classe active à categoria clicada
+                        this.classList.add('active');
+                        
+                        const games = db.getGamesByCategory(category);
+                        loadGames(games);
+                    });
+                    categoriesContainer.appendChild(categoryElement);
+                });
+            }
+
+            // Mostrar notificação
+            function showNotification(message) {
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            // Atualizar carrinho
+            function updateCart() {
+                const cart = db.getCart();
+                const dbData = db.getDB();
+                
+                cartItemsContainer.innerHTML = '';
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<div class="empty-cart">Seu carrinho está vazio</div>';
+                    cartTotal.textContent = 'Total: R$ 0,00';
+                    return;
+                }
+                
+                let total = 0;
+                
+                cart.forEach(item => {
+                    const game = dbData.games.find(g => g.id === item.gameId);
+                    if (game) {
+                        const discountedPrice = game.discount > 0 ? 
+                            game.price * (1 - game.discount / 100) : game.price;
+                        const itemTotal = discountedPrice * item.quantity;
+                        total += itemTotal;
+                        
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'cart-item';
+                        cartItem.innerHTML = `
+                            <div>
+                                <h4>${game.title}</h4>
+                                <p>R$ ${discountedPrice.toFixed(2)} x ${item.quantity}</p>
+                            </div>
+                            <div>
+                                <span>R$ ${itemTotal.toFixed(2)}</span>
+                                <button class="remove-from-cart" data-id="${game.id}">Remover</button>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(cartItem);
+                    }
+                });
+                
+                cartTotal.textContent = `Total: R$ ${total.toFixed(2)}`;
+                
+                // Adicionar event listeners aos botões de remover
+                document.querySelectorAll('.remove-from-cart').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const gameId = parseInt(this.getAttribute('data-id'));
+                        db.removeFromCart(gameId);
+                        updateCart();
+                    });
+                });
+            }
+
+            // Event Listeners
+            userProfile.addEventListener('click', function() {
+                cartModal.style.display = 'flex';
+                updateCart();
+            });
+
+            closeCartBtn.addEventListener('click', function() {
+                cartModal.style.display = 'none';
+            });
+
+            window.addEventListener('click', function(event) {
+                if (event.target === cartModal) {
+                    cartModal.style.display = 'none';
+                }
+            });
+
+            searchButton.addEventListener('click', function() {
+                const query = searchInput.value.trim();
+                if (query) {
+                    const results = db.searchGames(query);
+                    loadGames(results);
+                    showNotification(`Encontrados ${results.length} jogos para "${query}"`);
+                }
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchButton.click();
+                }
+            });
+
+            exploreGamesBtn.addEventListener('click', function() {
+                document.querySelectorAll('.category').forEach(cat => {
+                    cat.classList.remove('active');
+                });
+                loadGames();
+                showNotification('Todos os jogos carregados');
+            });
+
+            viewOffersBtn.addEventListener('click', function() {
+                const games = db.getGames().filter(game => game.discount > 0);
+                loadGames(games);
+                showNotification(`${games.length} jogos em promoção`);
+            });
+
+            checkoutBtn.addEventListener('click', function() {
+                const order = db.checkout();
+                if (order) {
+                    updateCart();
+                    cartModal.style.display = 'none';
+                    showNotification(`Compra finalizada! Total: R$ ${order.total.toFixed(2)}`);
+                } else {
+                    showNotification('Seu carrinho está vazio');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    
+                    // Remover classe active de todos os links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // Adicionar classe active ao link clicado
+                    this.classList.add('active');
+                    
+                    showNotification(`Navegando para ${page === 'store' ? 'Loja' : 
+                                    page === 'library' ? 'Biblioteca' : 
+                                    page === 'community' ? 'Comunidade' : 'Suporte'}`);
+                });
+            });
+
+            // Inicializar a página
+            loadGames();
+            loadCategories();
+            db.updateCartCount();
+        });
+    </script>
+</body>
+</html>
